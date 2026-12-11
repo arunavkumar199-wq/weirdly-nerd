@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { BuyMeChaiNav } from "./buy-me-chai/BuyMeChaiNav";
 import {
   MascotPaperCrumple,
   type MascotPaperCrumpleHandle,
