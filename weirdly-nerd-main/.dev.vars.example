@@ -1,0 +1,9 @@
+# Local Cloudflare Pages development secrets (`wrangler pages dev dist`)
+# Copy to `.dev.vars` (gitignored). In production, use `npx wrangler pages secret put <KEY> --project-name weirdly-nerd`.
+
+GMAIL_USER=jaysuryawanshi200716@gmail.com
+GMAIL_APP_PASSWORD=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+CHAI_CODE_DRIVE_LINK=

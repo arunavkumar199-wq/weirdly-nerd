@@ -1,0 +1,346 @@
+/* 3D Interactive Book Queue Shelf */
+
+.bq-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--vermilion-orange);
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bq-texture-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bq-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  background-color: #f8f5ee;
+  border-radius: clamp(14px, 1.5vw, 20px);
+  box-shadow:
+    0 28px 68px -18px rgba(20, 34, 59, 0.24),
+    0 6px 18px -4px rgba(20, 34, 59, 0.1);
+  padding: clamp(1.75rem, 3.8vw, 3.25rem) clamp(1rem, 3vw, 2.75rem)
+    clamp(1.5rem, 3vw, 2.5rem);
+  color: #14223b;
+}
+
+.bq-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.bq-kicker {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1;
+  color: #ff4a1c;
+}
+
+.bq-heading {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.1vw, 2.45rem);
+  font-weight: 400;
+  line-height: 1.02;
+  color: #14223b;
+  letter-spacing: 0.01em;
+}
+
+.bq-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #525d73;
+}
+
+/* Horizontal shelf scroller with generous top clearance for 3D hover lift */
+.bq-shelf-scroller {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 34px 18px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 34, 59, 0.22) transparent;
+}
+
+.bq-shelf-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: max-content;
+  gap: 3px;
+  perspective: 1800px;
+  perspective-origin: 50% 45%;
+  padding-bottom: 14px;
+}
+
+/* Individual book slot: smoothly widens from spineW -> coverW on hover/active */
+.bq-book-slot {
+  position: relative;
+  flex: none;
+  height: var(--book-h);
+  width: var(--spine-w);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: width 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.bq-book-slot.is-flipped {
+  width: calc(var(--cover-w) + 18px);
+  z-index: 30;
+}
+
+.bq-book-slot:focus-visible .bq-face-spine {
+  box-shadow: inset 0 0 0 2px #ff4a1c;
+}
+
+/* 3D book cuboid anchored at slot center */
+.bq-book-3d {
+  position: relative;
+  width: var(--spine-w);
+  height: var(--book-h);
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 0) rotateY(0deg);
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.bq-book-slot.is-flipped .bq-book-3d {
+  /* Rotate -84deg so full front cover faces viewer while preserving 3D spine edge on left */
+  transform: translate3d(0, -10px, 34px) rotateY(-84deg);
+}
+
+/* Spine face (visible at rest facing +Z) */
+.bq-face-spine {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--cover-w) * 0.5));
+  backface-visibility: hidden;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 3px 7px;
+  box-shadow:
+    inset 3px 0 6px rgba(255, 255, 255, 0.16),
+    inset -3px 0 6px rgba(0, 0, 0, 0.2),
+    0 2px 5px rgba(20, 34, 59, 0.14);
+}
+
+.bq-spine-band {
+  width: 100%;
+  height: 16%;
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.bq-spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(9.5px, 0.8vw, 11.5px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  padding-block: 6px;
+}
+
+.bq-spine-author {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 8.5px;
+  font-weight: 600;
+  opacity: 0.82;
+  letter-spacing: 0.04em;
+  max-height: 24%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Front Cover face (faces +X at rest, rotates to face viewer when flipped -84deg) */
+.bq-face-cover {
+  position: absolute;
+  top: 0;
+  left: calc((var(--spine-w) - var(--cover-w)) * 0.5);
+  width: var(--cover-w);
+  height: var(--book-h);
+  transform: rotateY(90deg) translateZ(calc(var(--spine-w) * 0.5));
+  backface-visibility: hidden;
+  border-radius: 2px 5px 5px 2px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow:
+    inset 4px 0 8px rgba(0, 0, 0, 0.14),
+    0 14px 28px -8px rgba(20, 34, 59, 0.34);
+}
+
+.bq-cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Back cover face (-X at rest) */
+.bq-face-back {
+  position: absolute;
+  top: 0;
+  left: calc((var(--spine-w) - var(--cover-w)) * 0.5);
+  width: var(--cover-w);
+  height: var(--book-h);
+  transform: rotateY(-90deg) translateZ(calc(var(--spine-w) * 0.5));
+  backface-visibility: hidden;
+  border-radius: 5px 2px 2px 5px;
+  opacity: 0.94;
+}
+
+/* Top paper page block */
+.bq-face-top {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: calc(var(--spine-w) - 4px);
+  height: calc(var(--cover-w) - 4px);
+  transform-origin: top center;
+  transform: translateY(0) translateZ(calc(var(--cover-w) * -0.5 + 2px))
+    rotateX(90deg);
+  background: repeating-linear-gradient(
+    to right,
+    #f5f0e6 0 1px,
+    #e5ddd0 1px 2px
+  );
+}
+
+/* Fore-edge paper block opposite spine */
+.bq-face-pages {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: calc(var(--spine-w) - 4px);
+  height: calc(var(--book-h) - 6px);
+  transform: rotateY(180deg) translateZ(calc(var(--cover-w) * 0.5 - 2px));
+  backface-visibility: hidden;
+  background: repeating-linear-gradient(
+    to right,
+    #f5f0e6 0 1px,
+    #e5ddd0 1px 2px
+  );
+}
+
+/* Shelf plank baseline */
+.bq-shelf-ledge {
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    #dfd6c7 0%,
+    #cbbda8 65%,
+    #b6a58d 100%
+  );
+  box-shadow: 0 8px 18px -6px rgba(20, 34, 59, 0.25);
+}
+
+/* Active book detail & hardcopy measurement readout */
+.bq-inspector {
+  margin-top: clamp(1rem, 2.2vw, 1.65rem);
+  padding-top: clamp(0.85rem, 1.8vw, 1.2rem);
+  border-top: 1px solid rgba(20, 34, 59, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.bq-inspector-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+}
+
+.bq-inspector-num {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background-color: #14223b;
+  color: #f8f5ee;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.bq-inspector-cat {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ff4a1c;
+}
+
+.bq-inspector-title {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+  font-weight: 700;
+  color: #14223b;
+}
+
+.bq-inspector-author {
+  font-size: clamp(0.82rem, 1.05vw, 0.92rem);
+  color: #525d73;
+}
+
+@media (max-width: 1220px) {
+  .bq-shelf-row {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bq-book-slot,
+  .bq-book-3d {
+    transition-duration: 0.01s;
+  }
+}

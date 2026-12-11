@@ -1,0 +1,287 @@
+/* Animated Project Showcase — Reference Editorial Panel & GSAP Collage */
+
+.ps-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--vermilion-orange);
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ps-texture-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ps-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  aspect-ratio: 16 / 9.4;
+  background-color: #ffffff;
+  border-radius: clamp(12px, 1.4vw, 18px);
+  box-shadow:
+    0 28px 68px -18px rgba(20, 34, 59, 0.24),
+    0 6px 18px -4px rgba(20, 34, 59, 0.1);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Central editorial two-line heading composition */
+.ps-heading-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 12;
+  width: min(560px, 82%);
+  text-align: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ps-heading {
+  margin: 0;
+  color: #111111;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5.1vw, 4.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ps-heading-line {
+  display: block;
+}
+
+.ps-subheading {
+  margin: clamp(0.75rem, 1.5vw, 1.15rem) auto 0;
+  max-width: 34ch;
+  color: #555555;
+  font-size: clamp(0.78rem, 1.05vw, 0.94rem);
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+
+/* Floating project image cards */
+.ps-floating-item {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #f3f3f3;
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.16);
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+}
+
+.ps-floating-item:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.ps-floating-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Static depth fallback classes (overridden smoothly by GSAP ticker when active) */
+.ps-floating-item.is-tier-foreground {
+  z-index: 18;
+  opacity: 1;
+}
+
+.ps-floating-item.is-tier-midground {
+  z-index: 14;
+  opacity: 0.9;
+}
+
+.ps-floating-item.is-tier-background {
+  z-index: 5;
+  opacity: 0.62;
+  filter: blur(3.5px);
+}
+
+/* Featured image editorial overlay caption (Phase 3-4) */
+.ps-featured-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 42;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.ps-featured-frame-guide {
+  position: relative;
+  max-width: 88%;
+}
+
+.ps-featured-caption {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  max-width: 100%;
+}
+
+.ps-featured-title {
+  color: #111111;
+  font-size: clamp(0.75rem, 1vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-featured-meta {
+  color: #777777;
+  font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Tablet layout (<= 1023px) */
+@media (max-width: 1023px) {
+  .ps-panel {
+    aspect-ratio: 4 / 3;
+  }
+
+  .ps-floating-item.hide-tablet:not(.is-featured-source) {
+    display: none;
+  }
+}
+
+/* Mobile layout (<= 679px) */
+@media (max-width: 679px) {
+  .ps-section {
+    padding: 2rem 0.75rem;
+  }
+
+  .ps-panel {
+    aspect-ratio: 4 / 5;
+    min-height: 490px;
+    border-radius: 14px;
+  }
+
+  .ps-floating-item.hide-mobile:not(.is-featured-source) {
+    display: none;
+  }
+
+  .ps-heading {
+    font-size: clamp(2.1rem, 9vw, 3rem);
+  }
+
+  .ps-subheading {
+    font-size: 0.8rem;
+    max-width: 28ch;
+  }
+
+  .ps-featured-meta {
+    display: none;
+  }
+}
+
+/* Under Construction Overlay over Things I've Built panel */
+.ps-construction-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: rgba(248, 245, 238, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.ps-construction-tape {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  height: 16px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #14223b 0px,
+    #14223b 14px,
+    #ff4a1c 14px,
+    #ff4a1c 28px
+  );
+  opacity: 0.9;
+  box-shadow: 0 4px 12px rgba(20, 34, 59, 0.16);
+}
+
+.ps-construction-tape-top {
+  top: 22px;
+  transform: rotate(-1.2deg);
+}
+
+.ps-construction-tape-bottom {
+  bottom: 22px;
+  transform: rotate(1.1deg);
+}
+
+.ps-construction-badge {
+  position: relative;
+  z-index: 1;
+  max-width: min(92%, 560px);
+  padding: clamp(1.35rem, 3vw, 2.25rem) clamp(1.5rem, 3.8vw, 2.8rem);
+  border-radius: 16px;
+  background: #f8f5ee;
+  border: 2px solid #14223b;
+  box-shadow:
+    0 24px 52px -14px rgba(20, 34, 59, 0.28),
+    6px 6px 0 #ff4a1c;
+  text-align: center;
+}
+
+.ps-construction-kicker {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  line-height: 1;
+  color: #ff4a1c;
+}
+
+.ps-construction-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.6vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.04;
+  color: #14223b;
+  letter-spacing: 0.02em;
+}
+
+.ps-construction-desc {
+  margin: 0.65rem auto 0;
+  max-width: 38ch;
+  font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.42;
+  color: #525d73;
+}
+
+/* Accessibility: static balanced collage when reduced motion is enabled */
+@media (prefers-reduced-motion: reduce) {
+  .ps-floating-item {
+    will-change: auto;
+  }
+}
