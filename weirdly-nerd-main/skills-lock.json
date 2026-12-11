@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "remocn": {
+      "commit": "a19879d3f9726b53142f88990ef44af7cdd0945e",
+      "computedHash": "e40fb0f473eb925219e8109e183264a69ebb94a8e80249fbbeb1404c30e8706c",
+      "skillPath": "plugins/remocn/skills/remocn/SKILL.md",
+      "source": "Remocn/remocn",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

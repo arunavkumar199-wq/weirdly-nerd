@@ -1,0 +1,128 @@
+[
+  {
+    "sourceFile": "chai-lover.png",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "sourceSha256": "4bedd1fc454b9e3fa4b793c758024ada301f30240f549f12e3df6e978368f8b4",
+    "cutoutFile": "chai-lover-cutout.png",
+    "cutoutWidth": 810,
+    "cutoutHeight": 1374,
+    "cutoutSha256": "19e23fbd1f003bb4c4c60da583ac63b9aedb0112d154f6154614e6ef964b6096",
+    "cropBox": {
+      "x": 144,
+      "y": 79,
+      "width": 762,
+      "height": 1326
+    },
+    "marginPx": 24,
+    "aspectRatio": 0.58952
+  },
+  {
+    "sourceFile": "fast-learner.png",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "sourceSha256": "5f1d1f17f1caf6db61edb63571aca220d890e95c98a6615d8cde77e69b7bca44",
+    "cutoutFile": "fast-learner-cutout.png",
+    "cutoutWidth": 843,
+    "cutoutHeight": 1372,
+    "cutoutSha256": "daed825a76fd11ae19ad5a62bc0471c04bdb6b83cfd35de469aeced2468ef74b",
+    "cropBox": {
+      "x": 130,
+      "y": 91,
+      "width": 795,
+      "height": 1324
+    },
+    "marginPx": 24,
+    "aspectRatio": 0.614431
+  },
+  {
+    "sourceFile": "jake-of-all-trades.png",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "sourceSha256": "8ccc63921d92f5e6a759a2d3bf32588e30b1455a600ae6ac31896c769a5130ea",
+    "cutoutFile": "jake-of-all-trades-cutout.png",
+    "cutoutWidth": 848,
+    "cutoutHeight": 1372,
+    "cutoutSha256": "99ebd3bb968f7c89956bac4b6133d55dc0217bc4ac0945d3b6a3bad844fb4c19",
+    "cropBox": {
+      "x": 132,
+      "y": 93,
+      "width": 800,
+      "height": 1324
+    },
+    "marginPx": 24,
+    "aspectRatio": 0.618076
+  },
+  {
+    "sourceFile": "portfolio.png",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "sourceSha256": "c8435c1d71e49a61937c01764fd8b0bbced210cb007b67d9dd88fa879a7b8f44",
+    "cutoutFile": "portfolio-cutout.png",
+    "cutoutWidth": 839,
+    "cutoutHeight": 1341,
+    "cutoutSha256": "37bbe0be92bd2c42540ec884e1b90fbdb428941cdbab88413145d0d34a7ccbb0",
+    "cropBox": {
+      "x": 128,
+      "y": 93,
+      "width": 791,
+      "height": 1293
+    },
+    "marginPx": 24,
+    "aspectRatio": 0.625652
+  },
+  {
+    "sourceFile": "problem-solver.png",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "sourceSha256": "ddd182a3bf04b71c55c692132daba08ebe63cf02f56ca946b8c665395e7726ba",
+    "cutoutFile": "problem-solver-cutout.png",
+    "cutoutWidth": 850,
+    "cutoutHeight": 1362,
+    "cutoutSha256": "59f3e218ef2903591eff48e393164e21cb1fc828c88683479c9c6e227667c495",
+    "cropBox": {
+      "x": 120,
+      "y": 100,
+      "width": 802,
+      "height": 1314
+    },
+    "marginPx": 24,
+    "aspectRatio": 0.624082
+  },
+  {
+    "sourceFile": "programmer.png",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "sourceSha256": "03578a1f2276c467e5d8de7ede95c4480bce0405a45a15f39b40f8c5fb15b6a3",
+    "cutoutFile": "programmer-cutout.png",
+    "cutoutWidth": 831,
+    "cutoutHeight": 1348,
+    "cutoutSha256": "b1336c530bd90c73762bb9d6bc239710d60b7eaea0a60c2d66a1e9e8278b95c9",
+    "cropBox": {
+      "x": 138,
+      "y": 108,
+      "width": 783,
+      "height": 1300
+    },
+    "marginPx": 24,
+    "aspectRatio": 0.616469
+  },
+  {
+    "sourceFile": "thinker-designer.png",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "sourceSha256": "256f02c5d9cfac3b67c626ba4c5d85c8255b59930e46fa366e4b7b6c99880d8d",
+    "cutoutFile": "thinker-designer-cutout.png",
+    "cutoutWidth": 849,
+    "cutoutHeight": 1355,
+    "cutoutSha256": "0df14fcb36cd97c9d08c1e2687d2c8836bc2df1c111f2205141491cef484231c",
+    "cropBox": {
+      "x": 129,
+      "y": 106,
+      "width": 801,
+      "height": 1307
+    },
+    "marginPx": 24,
+    "aspectRatio": 0.626568
+  }
+]

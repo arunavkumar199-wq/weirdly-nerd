@@ -1,0 +1,562 @@
+/* Stacked Tactile Manila Folder Certifications Section + Certificate Viewer */
+
+.cert-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--vermilion-orange);
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cert-texture-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cert-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  background-color: #f8f5ee;
+  border-radius: clamp(14px, 1.5vw, 20px);
+  box-shadow:
+    0 28px 68px -18px rgba(20, 34, 59, 0.24),
+    0 6px 18px -4px rgba(20, 34, 59, 0.1);
+  padding: clamp(1.75rem, 3.8vw, 3.25rem) clamp(1rem, 3vw, 2.75rem) 0;
+  color: #14223b;
+  overflow: hidden;
+}
+
+.cert-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.cert-kicker {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1;
+  color: #ff4a1c;
+}
+
+.cert-heading {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.1vw, 2.45rem);
+  font-weight: 400;
+  line-height: 1.02;
+  color: #14223b;
+  letter-spacing: 0.01em;
+}
+
+.cert-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #525d73;
+}
+
+/* File Drawer Stage: top headroom for folder pop-out + flush dark base */
+.cert-cabinet {
+  --row-step: 38px;
+  --tab-h: 42px;
+  --headroom: 118px;
+  --drawer-bottom: 138px;
+  position: relative;
+  width: 100%;
+  height: calc(
+    var(--headroom) + (var(--cert-count, 14) - 1) * var(--row-step) +
+      var(--drawer-bottom)
+  );
+  margin-inline: auto;
+}
+
+.cert-folder-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--headroom) + var(--slot-idx) * var(--row-step));
+  height: 240px;
+  pointer-events: none;
+}
+
+.cert-folder-btn {
+  position: relative;
+  z-index: 2;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cert-folder-slot.is-popped .cert-folder-btn,
+.cert-folder-btn:focus-visible {
+  transform: translate3d(0, -28px, 0);
+  outline: none;
+}
+
+.cert-folder-shape {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--folder-bg);
+  filter: drop-shadow(0 -6px 14px rgba(20, 34, 59, 0.14))
+    drop-shadow(0 -1px 2px rgba(20, 34, 59, 0.09));
+  transition: filter 0.32s ease;
+}
+
+.cert-folder-slot.is-popped .cert-folder-shape {
+  filter: drop-shadow(0 -12px 24px rgba(20, 34, 59, 0.22))
+    drop-shadow(0 -2px 4px rgba(20, 34, 59, 0.12));
+}
+
+/* Raised staggered folder tab with smooth die-cut outer fillets */
+.cert-folder-tab {
+  position: absolute;
+  top: 0;
+  left: var(--tab-left);
+  height: var(--tab-h);
+  min-width: clamp(160px, 24vw, 276px);
+  max-width: min(74%, 310px);
+  padding-inline: clamp(0.85rem, 1.8vw, 1.45rem);
+  background-color: var(--folder-bg);
+  border-radius: 14px 14px 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.cert-tab-fillet {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--folder-bg);
+  pointer-events: none;
+}
+
+.cert-tab-fillet-left {
+  left: -13.5px;
+}
+
+.cert-tab-fillet-right {
+  right: -13.5px;
+}
+
+.cert-tab-label {
+  position: relative;
+  z-index: 1;
+  color: var(--folder-ink);
+  font-size: clamp(0.76rem, 1.15vw, 0.94rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-folder-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--tab-h);
+  bottom: 0;
+  background-color: var(--folder-bg);
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.cert-folder-grain {
+  position: absolute;
+  inset: 0;
+  background-size: 180px 180px;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.cert-folder-shoulder-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem clamp(0.9rem, 2vw, 1.5rem) 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--folder-muted);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cert-folder-slot.is-popped .cert-folder-shoulder-meta {
+  opacity: 1;
+}
+
+/* Certificate sheet tucked inside each folder that pops cleanly above the flat shoulder */
+.cert-peek-sheet {
+  position: absolute;
+  z-index: 1;
+  top: var(--tab-h);
+  width: min(88%, 420px);
+  transform: translate3d(0, 14px, 0) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.55rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(20, 34, 59, 0.16);
+  background: #ffffff;
+  color: #14223b;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    0 18px 34px -10px rgba(20, 34, 59, 0.28),
+    0 4px 10px -2px rgba(20, 34, 59, 0.12);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.cert-folder-slot[data-tab-side="left"] .cert-peek-sheet {
+  right: clamp(16px, 5%, 56px);
+}
+
+.cert-folder-slot[data-tab-side="right"] .cert-peek-sheet {
+  left: clamp(16px, 5%, 56px);
+}
+
+.cert-folder-slot.is-popped .cert-peek-sheet {
+  transform: translate3d(0, -94px, 0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cert-peek-thumb-wrap {
+  flex: none;
+  width: 66px;
+  height: 46px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 34, 59, 0.12);
+  background: #f1ede4;
+}
+
+.cert-peek-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cert-peek-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.cert-peek-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ff4a1c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-peek-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #14223b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-peek-cta {
+  flex: none;
+  padding: 0.3rem 0.62rem;
+  border-radius: 999px;
+  background: #14223b;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cert-cabinet-bottom-lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 30;
+  background: rgba(20, 34, 59, 0.2);
+}
+
+/* Certificate Lightbox Viewer Modal */
+.cert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(20, 34, 59, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.cert-modal-card {
+  width: min(100%, 960px);
+  max-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f5ee;
+  color: #14223b;
+  border-radius: 18px;
+  box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  animation: certModalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes certModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cert-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.35rem;
+  border-bottom: 1px solid rgba(20, 34, 59, 0.1);
+}
+
+.cert-modal-title-group {
+  min-width: 0;
+}
+
+.cert-modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.cert-modal-count,
+.cert-modal-tag,
+.cert-modal-id {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+}
+
+.cert-modal-count {
+  background: #14223b;
+  color: #ffffff;
+}
+
+.cert-modal-tag {
+  background: rgba(255, 74, 28, 0.14);
+  color: #d83b12;
+}
+
+.cert-modal-id {
+  background: rgba(20, 34, 59, 0.08);
+  color: #525d73;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cert-modal-title {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #14223b;
+}
+
+.cert-modal-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: #525d73;
+}
+
+.cert-modal-header-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cert-modal-ext-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: #14223b;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.cert-modal-ext-btn:hover {
+  background: #ff4a1c;
+}
+
+.cert-modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 34, 59, 0.18);
+  background: #ffffff;
+  color: #14223b;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.cert-modal-close-btn:hover {
+  background: #14223b;
+  color: #ffffff;
+}
+
+.cert-modal-stage {
+  flex: 1;
+  min-height: 0;
+  padding: clamp(0.75rem, 2.2vw, 1.45rem);
+  background: #ece6da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.cert-modal-image {
+  max-width: 100%;
+  max-height: 62svh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 18px 42px -12px rgba(20, 34, 59, 0.26);
+}
+
+.cert-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.35rem;
+  border-top: 1px solid rgba(20, 34, 59, 0.1);
+}
+
+.cert-modal-nav-btn {
+  appearance: none;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 34, 59, 0.2);
+  background: #ffffff;
+  color: #14223b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cert-modal-nav-btn:hover {
+  background: #14223b;
+  color: #ffffff;
+  border-color: #14223b;
+}
+
+.cert-modal-kbd-hint {
+  font-size: 0.72rem;
+  color: #525d73;
+}
+
+@media (max-width: 680px) {
+  .cert-cabinet {
+    --row-step: 42px;
+    --tab-h: 36px;
+    --headroom: 112px;
+    --drawer-bottom: 104px;
+  }
+
+  .cert-folder-tab {
+    min-width: 130px;
+    max-width: 64%;
+    padding-inline: 0.7rem;
+  }
+
+  .cert-folder-slot[data-tab-side="left"] .cert-peek-sheet,
+  .cert-folder-slot[data-tab-side="right"] .cert-peek-sheet {
+    left: 4%;
+    right: auto;
+    width: 92%;
+    z-index: 3;
+  }
+
+  .cert-folder-slot.is-popped .cert-peek-sheet {
+    transform: translate3d(0, -108px, 0) scale(1);
+  }
+
+  .cert-modal-kbd-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-folder-btn,
+  .cert-peek-sheet,
+  .cert-modal-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}

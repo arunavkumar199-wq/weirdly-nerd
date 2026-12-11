@@ -1,0 +1,177 @@
+/* Interactive 3D WebGL Floating Pager Contact Section */
+
+.pager-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--vermilion-orange);
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3.5rem) 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #f8f5ee;
+}
+
+.pager-texture-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pager-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pager-heading {
+  margin: 0;
+  font-size: clamp(2.8rem, 6.2vw, 4.7rem);
+  font-weight: 400;
+  line-height: 0.96;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* Central 3D WebGL Device Stage extending behind dock to section bottom edge */
+.pager-stage-outer {
+  position: relative;
+  width: min(100%, 620px);
+  aspect-ratio: 620 / 670;
+  margin-bottom: -8.75rem;
+}
+
+.pager-3d-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  touch-action: pan-y;
+}
+
+.pager-webgl-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #ffffff;
+}
+
+/* Soft grounded elliptical floor shadow responding to 3D float altitude */
+.pager-floor-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  width: 54%;
+  height: 7%;
+  transform: translate(-50%, 0);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(20, 34, 59, 0.34) 0%,
+    rgba(20, 34, 59, 0.14) 48%,
+    rgba(20, 34, 59, 0) 76%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+/* Ambient pixel sparkles around floating 3D pager */
+.pager-particles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.pager-particles-layer.is-visible {
+  opacity: 1;
+}
+
+.pager-pixel-spark {
+  position: absolute;
+  border-radius: 1px;
+  opacity: 0;
+  animation: pagerSparkFloat 3.6s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.pager-particles-layer.is-visible .pager-pixel-spark {
+  animation-play-state: running;
+}
+
+@keyframes pagerSparkFloat {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate3d(0, 4px, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.88;
+    transform: translate3d(var(--dx, 0px), var(--dy, -12px), 0) scale(1.1);
+  }
+}
+
+/* Single cable action dock anchored cleanly below the 3D pager */
+.pager-actions-dock {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pager-action-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.55rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(248, 245, 238, 0.85);
+  background: rgba(20, 34, 59, 0.14);
+  color: #ffffff;
+  font-family: var(--font-zeyada), cursive;
+  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  line-height: 0.9;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.22s ease, color 0.22s ease,
+    border-color 0.22s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pager-action-btn:hover {
+  background: #ffffff;
+  color: #14223b;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pager-pixel-spark {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .pager-stage-outer {
+    width: min(100%, 420px);
+  }
+  .pager-action-btn {
+    padding: 0.55rem 1.25rem;
+  }
+}
