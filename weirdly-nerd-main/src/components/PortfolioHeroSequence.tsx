@@ -763,8 +763,6 @@ export function PortfolioHeroSequence() {
           }
         >
           <div className="hero-paper-grid" aria-hidden="true" />
-
-          {/* Top bar: Buy Me a Chai + Signature + 2026 pill badge (Hero sequence only) */}
           <header ref={signatureRef} className="hero-top-bar">
             <div className="hero-signature-wrap">
               <span className="hero-rule" aria-hidden="true" />
